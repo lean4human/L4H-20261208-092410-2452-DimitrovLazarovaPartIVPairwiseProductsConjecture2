@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-092410-2452-DimitrovLazarovaPartIVPairwiseProductsConjecture2",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every pair of integers $n\\ge 2$ and $k\\ge 1$, the following inequality holds.\n\n$$\\frac{\\varphi(n)^{3k}\\psi(n)^{3k}+\\psi(n)^{3k}\\sigma(n)^{3k}+\\varphi(n)^{3k}\\sigma(n)^{3k}}{\\varphi(n)^{2k}\\psi(n)^{2k}\\sigma(n)^{2k}}\\ge \\frac{2(n^2-1)^{3k}+(n+1)^{6k}}{(n-1)^{2k}(n+1)^{4k}}.$$",
+          "title": "Dimitrov and Lazarova’s Part IV Conjecture 2 on the quotient of powered pairwise products",
+          "value": "The conjecture extends the cubic quotient bound to every positive integer exponent k. The bound is attained when n is prime."
+        },
+        "zh": {
+          "statement": "对任意满足 $n\\ge 2$、$k\\ge 1$ 的整数 $n,k$，下式成立。\n\n$$\\frac{\\varphi(n)^{3k}\\psi(n)^{3k}+\\psi(n)^{3k}\\sigma(n)^{3k}+\\varphi(n)^{3k}\\sigma(n)^{3k}}{\\varphi(n)^{2k}\\psi(n)^{2k}\\sigma(n)^{2k}}\\ge \\frac{2(n^2-1)^{3k}+(n+1)^{6k}}{(n-1)^{2k}(n+1)^{4k}}.$$",
+          "title": "Dimitrov 与 Lazarova 第四篇猜想 2：配对乘积幂的商的下界",
+          "value": "这个猜想将三次幂的商的下界推广到任意正整数参数 k。当 n 为素数时达到下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Stoyan Dimitrov",
+          "Meglena Lazarova"
+        ],
+        "locator": "DOI 10.3390/math14213935, Section 4, Conjecture 2, p. 13. The arithmetic functions are defined in Section 1, pp. 1–2.",
+        "path": "README.md",
+        "prior_credit": "Stoyan Dimitrov and Meglena Lazarova posed the conjecture and proved the case k = 1 in Theorem 2. TrureTuring’s DimitrovPartIVC2.result proves the full conjecture using inequalities for ordered ratios of the arithmetic functions.",
+        "revision": "4980a79c48516d404a8815c939d0f82ca115605b",
+        "sha256": "b8790b877627735cf35ef041d3ce5adb84f54a71b6919ade6d7901a0b6dc4a79"
+      },
+      "state": "preparing",
+      "target_digest": "a0fe0a8b3a335dda52eabca82bacb1f794c69ed7ca7ee2dd5de2b371f2ab6cd7"
+    }
+  }
 }
