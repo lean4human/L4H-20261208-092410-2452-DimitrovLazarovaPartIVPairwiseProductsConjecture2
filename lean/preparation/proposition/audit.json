@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The boundary values n = 2 and k = 1 are included.",
+      "clause": "universal-integer-domain",
+      "conclusion": "The inequality holds for all admitted pairs.",
+      "definitions": "Each integer permitted by the paper is represented uniquely by a natural number.",
+      "dependencies": "Mathlib natural numbers and their real casts.",
+      "hypotheses": "The lower bounds are exactly n ≥ 2 and k ≥ 1.",
+      "nonvacuity": "For example, n = 2 and k = 1 satisfy both constraints.",
+      "quantifiers": "Both parameters range universally and independently over the indicated integers.",
+      "scope_and_credit": "Dimitrov and Lazarova, Section 4, Conjecture 2, page 13.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source’s normalization at n = 1 agrees with Mathlib. The inequality starts at n = 2.",
+      "clause": "euler-totient",
+      "conclusion": "The target casts this count to ℝ before taking powers.",
+      "definitions": "Euler’s totient counts the positive integers through n that are coprime to n. Mathlib counts coprime residues in [0,n), which equals the source count since both 0 and n are excluded by coprimality when n ≥ 2.",
+      "dependencies": "Mathlib Nat.totient and Nat.totient_eq_card_coprime.",
+      "hypotheses": "The source and target use n ≥ 2 in the inequality.",
+      "nonvacuity": "The integer 1 is counted for every admitted n, so the totient is positive.",
+      "quantifiers": "One value is assigned for each admitted n.",
+      "scope_and_credit": "Dimitrov and Lazarova, Section 1, page 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty product at 1 is 1. For prime n the product is n + 1.",
+      "clause": "dedekind-psi",
+      "conclusion": "The target computes the prime-factor product in ℕ and casts it to ℝ as b.",
+      "definitions": "n.factorization p gives the multiplicity of the prime p and n.primeFactors selects exactly the primes of positive multiplicity.",
+      "dependencies": "Mathlib primeFactors, factorization and Finset.prod. The fixed TrureTuring theorem psi_prod identifies its library ψ with this product for n ≠ 0.",
+      "hypotheses": "n ≥ 2 ensures positive n and v_p(n) ≥ 1 for every factor used.",
+      "nonvacuity": "Every factor is positive, and n = 2 gives ψ(n) = 3.",
+      "quantifiers": "The product runs over every distinct prime divisor of the admitted n.",
+      "scope_and_credit": "Dimitrov and Lazarova, Section 1, page 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At 1 the divisor sum is 1. For prime n it is n + 1.",
+      "clause": "positive-divisor-sum",
+      "conclusion": "The divisor sum is cast to ℝ before taking powers.",
+      "definitions": "Mathlib ArithmeticFunction.sigma 1 sums divisors to the first power, as stated by sigma_one_apply.",
+      "dependencies": "Mathlib ArithmeticFunction.sigma_one_apply.",
+      "hypotheses": "n is positive and satisfies n ≥ 2.",
+      "nonvacuity": "At least the divisor 1 contributes for every n in scope.",
+      "quantifiers": "The sum includes every positive divisor of the admitted n.",
+      "scope_and_credit": "Dimitrov and Lazarova, Section 1, pages 1–2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k = 1 this is the left side of Theorem 2, equation (4).",
+      "clause": "pairwise-product-quotient",
+      "conclusion": "The real quotient appears on the greater side of ≥.",
+      "definitions": "The numerator contains all three unordered pairs of φ, ψ and σ, each factor raised to 3k. The denominator is the product of their individual 2k powers.",
+      "dependencies": "Mathlib real arithmetic and natural-exponent powers.",
+      "hypotheses": "n ≥ 2 implies all three arithmetic-function values are positive. The powers have integer exponent with k ≥ 1.",
+      "nonvacuity": "The positive factors give a nonzero denominator throughout the stated domain.",
+      "quantifiers": "The same n and k occur in every term.",
+      "scope_and_credit": "Dimitrov and Lazarova, Section 4, Conjecture 2, page 13. Theorem 2 gives k = 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 1 it simplifies to the right side of equation (4). Substituting φ(n)=n−1 and ψ(n)=σ(n)=n+1 yields equality for every prime n.",
+      "clause": "explicit-real-lower-bound",
+      "conclusion": "This exact real quotient is the lower bound.",
+      "definitions": "With N the real cast of n, the numerator is 2(N²−1)^(3k)+(N+1)^(6k) and the denominator is (N−1)^(2k)(N+1)^(4k).",
+      "dependencies": "Mathlib real arithmetic. The k = 1 simplification uses N²−1=(N−1)(N+1) and cancellation of nonzero factors.",
+      "hypotheses": "n ≥ 2 makes both N−1 and N+1 positive.",
+      "nonvacuity": "Both denominator factors are positive at n = 2 and all larger n.",
+      "quantifiers": "The expression uses exactly the universally quantified n and k.",
+      "scope_and_credit": "Dimitrov and Lazarova, Section 4, Conjecture 2, page 13, and Section 3, Theorem 2, page 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The real cast preserves the value at n = 2 and k = 1.",
+      "clause": "real-arithmetic",
+      "conclusion": "Both sides are real-valued and compared in the usual real order.",
+      "definitions": "N is the real cast of n, and a, b and c are real casts of the arithmetic-function values. Only factorization multiplicities and power exponents stay in ℕ.",
+      "dependencies": "Mathlib real field, order, natural casts and powers.",
+      "hypotheses": "n ≥ 2 and k ≥ 1 with the displayed denominators nonzero.",
+      "nonvacuity": "Every admitted pair gives defined real ratios with positive denominators.",
+      "quantifiers": "Every operation of division and subtraction in the displayed inequality occurs after taking the values at the given n.",
+      "scope_and_credit": "This realizes the rational inequalities in Dimitrov and Lazarova, Section 4, Conjecture 2.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "203784fcd513d25bc6deea8e63cff57554fb99e63266f051bd3070d4a208bdea",
+  "repository": "lean4human/L4H-20261208-092410-2452-DimitrovLazarovaPartIVPairwiseProductsConjecture2",
+  "reviewer_operation": "site-review-89X19sw913CQA47gpz2Yb-1phntFmCu6NHqdWApTlNQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The journal version, page 13, gives one inequality for every integer n ≥ 2 and k ≥ 1. Its numerator has all three pairwise products with exponents 3k and its denominator has all three factors with exponents 2k. On the right the exponents are 3k and 6k in the numerator and 2k and 4k in the denominator. The bilingual statements and frozen Lean file preserve these terms and the ≥ direction. The three definitions on pages 1–2 agree with the Lean expressions. Both authors are listed on page 1 and jointly pose the conjecture. At k = 1, the right-hand expression reduces to equation (4) of Theorem 2, and Section 5 records the general power extensions as open in this version. The later fixed upstream declaration proves the full range.",
+  "source_digest": "b8790b877627735cf35ef041d3ce5adb84f54a71b6919ade6d7901a0b6dc4a79",
+  "target_id": "proposition"
+}

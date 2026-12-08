@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every pair of integers $n\\ge 2$ and $k\\ge 1$, the following inequality holds.",
+      "id": "universal-integer-domain",
+      "lean_fragment": "∀ n : ℕ, 2 ≤ n → ∀ k : ℕ, 1 ≤ k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\varphi(n)=\\#\\{a\\in\\mathbb{Z}: 1\\le a\\le n,\\ \\gcd(a,n)=1\\}",
+      "id": "euler-totient",
+      "lean_fragment": "let a : ℝ := Nat.totient n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\psi(n)=\\prod_{p\\mid n,\\ p\\ \\mathrm{prime}}p^{v_p(n)-1}(p+1)",
+      "id": "dedekind-psi",
+      "lean_fragment": "let psi : ℕ := n.primeFactors.prod (fun p => p ^ (n.factorization p - 1) * (p + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sigma(n)=\\sum_{d\\mid n,\\ d>0}d",
+      "id": "positive-divisor-sum",
+      "lean_fragment": "let c : ℝ := ArithmeticFunction.sigma 1 n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\frac{\\varphi(n)^{3k}\\psi(n)^{3k}+\\psi(n)^{3k}\\sigma(n)^{3k}+\\varphi(n)^{3k}\\sigma(n)^{3k}}{\\varphi(n)^{2k}\\psi(n)^{2k}\\sigma(n)^{2k}}",
+      "id": "pairwise-product-quotient",
+      "lean_fragment": "(a ^ (3 * k) * b ^ (3 * k) + b ^ (3 * k) * c ^ (3 * k) + a ^ (3 * k) * c ^ (3 * k)) /\n    (a ^ (2 * k) * b ^ (2 * k) * c ^ (2 * k))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\ge \\frac{2(n^2-1)^{3k}+(n+1)^{6k}}{(n-1)^{2k}(n+1)^{4k}}.",
+      "id": "explicit-real-lower-bound",
+      "lean_fragment": "≥\n  (2 * (N ^ 2 - 1) ^ (3 * k) + (N + 1) ^ (6 * k)) /\n    ((N - 1) ^ (2 * k) * (N + 1) ^ (4 * k))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All quotients and subtractions in the inequality are over the reals.",
+      "id": "real-arithmetic",
+      "lean_fragment": "let N : ℝ := n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4980a79c48516d404a8815c939d0f82ca115605b",
+  "reading": {
+    "en": {
+      "contribution": "The conjecture specifies the real lower bound for the sum of the three pairwise products of 3k powers divided by the product of the three 2k powers. The bound is attained for prime n.",
+      "credit": "Stoyan Dimitrov and Meglena Lazarova posed Conjecture 2 in Section 4 of their published 2026 part 4 paper and proved k = 1 in Theorem 2. TrureTuring’s DimitrovPartIVC2.result proves the full family at commit 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "motivation": "The paper studies sharp rational lower bounds for combinations of Euler’s totient, Dedekind’s psi and the divisor sum. Conjecture 2 extends the cubic pairwise-product quotient bound to all positive integer k.",
+      "statement": "For every pair of integers $n\\ge 2$ and $k\\ge 1$, the following inequality holds.\n\n$$\\frac{\\varphi(n)^{3k}\\psi(n)^{3k}+\\psi(n)^{3k}\\sigma(n)^{3k}+\\varphi(n)^{3k}\\sigma(n)^{3k}}{\\varphi(n)^{2k}\\psi(n)^{2k}\\sigma(n)^{2k}}\\ge \\frac{2(n^2-1)^{3k}+(n+1)^{6k}}{(n-1)^{2k}(n+1)^{4k}}.$$",
+      "title": "Dimitrov and Lazarova’s Part IV Conjecture 2 on the quotient of powered pairwise products"
+    },
+    "zh": {
+      "contribution": "将三个函数值的 3k 次幂两两相乘再相加，并除以三个函数值的 2k 次幂的乘积。猜想给出了这个实数商的下界，在 n 为素数时取等号。",
+      "credit": "Stoyan Dimitrov 和 Meglena Lazarova 在 2026 年发表的第四篇论文第 4 节提出猜想 2，并在定理 2 给出 k = 1 的证明。TrureTuring 固定提交 319003fd4fb142c40fd66dcc33ac1295944461b1 中的 DimitrovPartIVC2.result 证明了完整命题。",
+      "motivation": "论文研究欧拉函数、戴德金 ψ 函数及因数和的组合所满足的有理式下界。猜想 2 将三次幂配对乘积的商的下界推广到所有正整数 k。",
+      "statement": "对任意满足 $n\\ge 2$、$k\\ge 1$ 的整数 $n,k$，下式成立。\n\n$$\\frac{\\varphi(n)^{3k}\\psi(n)^{3k}+\\psi(n)^{3k}\\sigma(n)^{3k}+\\varphi(n)^{3k}\\sigma(n)^{3k}}{\\varphi(n)^{2k}\\psi(n)^{2k}\\sigma(n)^{2k}}\\ge \\frac{2(n^2-1)^{3k}+(n+1)^{6k}}{(n-1)^{2k}(n+1)^{4k}}.$$",
+      "title": "Dimitrov 与 Lazarova 第四篇猜想 2：配对乘积幂的商的下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-092410-2452-DimitrovLazarovaPartIVPairwiseProductsConjecture2",
+  "review_scope": {
+    "boundary_cases": "Both lower bounds are included. Prime n gives equality by the three arithmetic-function values at a prime. Arithmetic-function normalization at n = 1 agrees with Section 1.",
+    "correspondence": {
+      "conclusion": "The quotient of the sum of the three pairwise products of 3k powers by the product of the three 2k powers is at least [2(n²−1)^(3k)+(n+1)^(6k)]/[(n−1)^(2k)(n+1)^(4k)].",
+      "correspondence": "Both published languages and the frozen Lean target agree with the paper on the quantifiers, each arithmetic function, all exponents, the denominator factors, and the inequality direction. The Lean target casts n and each arithmetic-function value to ℝ before forming the inequality.",
+      "definitions": "Section 1, pages 1–2 defines the Euler totient as the coprimality count, Dedekind psi by the prime-factor product, and sigma as the positive-divisor sum.",
+      "hypotheses": "All integers n ≥ 2 and k ≥ 1, represented by naturals with exactly these bounds.",
+      "reviewer": "site-review-89X19sw913CQA47gpz2Yb-1phntFmCu6NHqdWApTlNQ",
+      "scope": "This is the complete Part 4 Conjecture 2. Section 3, Theorem 2 covers k = 1. Section 4 separately states Conjectures 1, 3 and 4 for individual powers, powers of pairwise sums, and powers of mixed products.",
+      "source_statement": "Mathematics 14(21), 3935, DOI 10.3390/math14213935, publisher version dated 28 October 2026, Section 4, Conjecture 2, page 13."
+    },
+    "dependencies": "The source definitions are in Section 1. Mathlib supplies totient, prime factorization, the divisor sum and real arithmetic. The later formal proof uses TrureTuring’s fixed psi_prod and DimitrovPartIVC2.result.",
+    "domains": "Natural-number parameters constrained by n ≥ 2 and k ≥ 1. Arithmetic-function values are computed in ℕ and cast to ℝ for the displayed inequality.",
+    "nonvacuity": "n = 2, k = 1 is an admitted pair. The arithmetic-function values and n ± 1 are positive everywhere in scope.",
+    "preparer": "site-publication-4980a79c48516d404a8815c939d0f82ca115605b",
+    "reviewer": "site-review-89X19sw913CQA47gpz2Yb-1phntFmCu6NHqdWApTlNQ",
+    "source_sha256": "b8790b877627735cf35ef041d3ce5adb84f54a71b6919ade6d7901a0b6dc4a79",
+    "target_digest": "a0fe0a8b3a335dda52eabca82bacb1f794c69ed7ca7ee2dd5de2b371f2ab6cd7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Stoyan Dimitrov",
+      "Meglena Lazarova"
+    ],
+    "locator": "DOI 10.3390/math14213935, Section 4, Conjecture 2, p. 13. The arithmetic functions are defined in Section 1, pp. 1–2.",
+    "path": "README.md",
+    "prior_credit": "Stoyan Dimitrov and Meglena Lazarova posed the conjecture and proved the case k = 1 in Theorem 2. TrureTuring’s DimitrovPartIVC2.result proves the full conjecture using inequalities for ordered ratios of the arithmetic functions.",
+    "revision": "4980a79c48516d404a8815c939d0f82ca115605b",
+    "sha256": "b8790b877627735cf35ef041d3ce5adb84f54a71b6919ade6d7901a0b6dc4a79"
+  },
+  "source_digest": "b8790b877627735cf35ef041d3ce5adb84f54a71b6919ade6d7901a0b6dc4a79",
+  "sources": {
+    "README.md": {
+      "sha256": "b8790b877627735cf35ef041d3ce5adb84f54a71b6919ade6d7901a0b6dc4a79"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ n : ℕ, 2 ≤ n → ∀ k : ℕ, 1 ≤ k →\n  let psi : ℕ := n.primeFactors.prod (fun p => p ^ (n.factorization p - 1) * (p + 1))\n  let a : ℝ := Nat.totient n\n  let b : ℝ := psi\n  let c : ℝ := ArithmeticFunction.sigma 1 n\n  let N : ℝ := n\n  (a ^ (3 * k) * b ^ (3 * k) + b ^ (3 * k) * c ^ (3 * k) + a ^ (3 * k) * c ^ (3 * k)) /\n    (a ^ (2 * k) * b ^ (2 * k) * c ^ (2 * k)) ≥\n  (2 * (N ^ 2 - 1) ^ (3 * k) + (N + 1) ^ (6 * k)) /\n    ((N - 1) ^ (2 * k) * (N + 1) ^ (4 * k))\n)\n",
+    "state": "preparing",
+    "target_digest": "a0fe0a8b3a335dda52eabca82bacb1f794c69ed7ca7ee2dd5de2b371f2ab6cd7"
+  },
+  "target_id": "proposition"
+}
