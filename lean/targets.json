@@ -24,6 +24,30 @@
           "value": "这个猜想将三次幂的商的下界推广到任意正整数参数 k。当 n 为素数时达到下界。"
         }
       },
+      "review": {
+        "boundary_cases": "Both lower bounds are included. Prime n gives equality by the three arithmetic-function values at a prime. Arithmetic-function normalization at n = 1 agrees with Section 1.",
+        "correspondence": {
+          "conclusion": "The quotient of the sum of the three pairwise products of 3k powers by the product of the three 2k powers is at least [2(n²−1)^(3k)+(n+1)^(6k)]/[(n−1)^(2k)(n+1)^(4k)].",
+          "correspondence": "Both published languages and the frozen Lean target agree with the paper on the quantifiers, each arithmetic function, all exponents, the denominator factors, and the inequality direction. The Lean target casts n and each arithmetic-function value to ℝ before forming the inequality.",
+          "definitions": "Section 1, pages 1–2 defines the Euler totient as the coprimality count, Dedekind psi by the prime-factor product, and sigma as the positive-divisor sum.",
+          "hypotheses": "All integers n ≥ 2 and k ≥ 1, represented by naturals with exactly these bounds.",
+          "reviewer": "site-review-89X19sw913CQA47gpz2Yb-1phntFmCu6NHqdWApTlNQ",
+          "scope": "This is the complete Part 4 Conjecture 2. Section 3, Theorem 2 covers k = 1. Section 4 separately states Conjectures 1, 3 and 4 for individual powers, powers of pairwise sums, and powers of mixed products.",
+          "source_statement": "Mathematics 14(21), 3935, DOI 10.3390/math14213935, publisher version dated 28 October 2026, Section 4, Conjecture 2, page 13."
+        },
+        "dependencies": "The source definitions are in Section 1. Mathlib supplies totient, prime factorization, the divisor sum and real arithmetic. The later formal proof uses TrureTuring’s fixed psi_prod and DimitrovPartIVC2.result.",
+        "domains": "Natural-number parameters constrained by n ≥ 2 and k ≥ 1. Arithmetic-function values are computed in ℕ and cast to ℝ for the displayed inequality.",
+        "evidence": {
+          "audit_sha256": "87d78787d598a7dcddc778bbb005a648124c07eebdb0974f1dcd463ba9217935",
+          "owner_pull_request": 1,
+          "proposal_sha256": "203784fcd513d25bc6deea8e63cff57554fb99e63266f051bd3070d4a208bdea"
+        },
+        "nonvacuity": "n = 2, k = 1 is an admitted pair. The arithmetic-function values and n ± 1 are positive everywhere in scope.",
+        "preparer": "site-publication-4980a79c48516d404a8815c939d0f82ca115605b",
+        "reviewer": "site-review-89X19sw913CQA47gpz2Yb-1phntFmCu6NHqdWApTlNQ",
+        "source_sha256": "b8790b877627735cf35ef041d3ce5adb84f54a71b6919ade6d7901a0b6dc4a79",
+        "target_digest": "a0fe0a8b3a335dda52eabca82bacb1f794c69ed7ca7ee2dd5de2b371f2ab6cd7"
+      },
       "source": {
         "authors": [
           "Stoyan Dimitrov",
@@ -35,7 +59,7 @@
         "revision": "4980a79c48516d404a8815c939d0f82ca115605b",
         "sha256": "b8790b877627735cf35ef041d3ce5adb84f54a71b6919ade6d7901a0b6dc4a79"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a0fe0a8b3a335dda52eabca82bacb1f794c69ed7ca7ee2dd5de2b371f2ab6cd7"
     }
   }
